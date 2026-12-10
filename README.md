@@ -85,7 +85,7 @@ Verified locally in a clean `.venv` (Python 3.14.6) via `python -m scripts.train
 | Out-of-Sample Empirical 90% Coverage | `84.54%` |
 | Out-of-Sample Empirical 95% Coverage | `92.92%` |
 
-**Why empirical coverage is slightly below nominal (84.54% vs. 90%, 92.92% vs. 95%):** The synthetic demand series in `scripts/train_and_calibrate.py` includes a continuous upward linear trend (\$`0.015t`\$), so future test observations sit slightly above the calibration window—mildly violating the strict exchangeability assumption of static Split Conformal Prediction. Static Split Conformal shows mild under-coverage under deterministic trend drift, directly motivating our KS/PSI drift trigger and online recalibration loop (and future Adaptive Conformal Inference).
+**Why empirical coverage is slightly below nominal (84.54% vs. 90%, 92.92% vs. 95%):** The synthetic demand series in `scripts/train_and_calibrate.py` includes a continuous upward linear trend (\$`0.015t`\$), so future test observations sit slightly above the calibration window, mildly violating the strict exchangeability assumption of static Split Conformal Prediction. Static Split Conformal shows mild under-coverage under deterministic trend drift, directly motivating our KS/PSI drift trigger and online recalibration loop (and future Adaptive Conformal Inference).
 
 ### 2. Automated Drift Detection (`POST /drift-check`, 120-sample live window)
 
